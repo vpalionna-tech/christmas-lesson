@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>After Christmas: Cozy Memories & Gift Drama (A2 Lesson)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            slatebg: '#0b1220',
+            cardbg: '#162033',
+            cardhover: '#1e2c45',
+            accentGold: '#fbbf24',
+            accentRed: '#fb7185',
+            accentPine: '#34d399',
+            accentIce: '#38bdf8',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #0b1220;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 18px;
+      scroll-behavior: smooth;
+    }
+
+    /* Subtle festive stars background */
+    body {
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(251, 191, 36, 0.08) 0%, transparent 30%),
+        radial-gradient(circle at 88% 12%, rgba(52, 211, 153, 0.08) 0%, transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(251, 113, 133, 0.06) 0%, transparent 35%);
+    }
+
+    /* Flip card 3D effect */
+    .perspective {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Wheel transition */
+    #wheel-svg {
+      transition: transform 4.2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1220;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+
+    /* Stage transition */
+    .stage-panel {
+      animation: fadeSlide 0.35s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Pulse audio button */
+    .speaking-btn {
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35);
+      transform: scale(1.06);
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Gentle falling snow canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.7;
+    }
+
+    /* Ensure UI stays above snow */
+    header, main, footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Festive Fairy Lights String */
+    .fairy-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      z-index: 50;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .fairy-lights span {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      margin-top: -3px;
+      box-shadow: 0 0 12px 3px currentColor;
+      animation: twinkle 2.2s infinite ease-in-out alternate;
+    }
+    .fairy-lights span:nth-child(4n+1) { color: #fbbf24; background: #fde68a; animation-delay: 0s; }
+    .fairy-lights span:nth-child(4n+2) { color: #fb7185; background: #fda4af; animation-delay: 0.6s; }
+    .fairy-lights span:nth-child(4n+3) { color: #34d399; background: #6ee7b7; animation-delay: 1.2s; }
+    .fairy-lights span:nth-child(4n+4) { color: #38bdf8; background: #7dd3fc; animation-delay: 1.8s; }
+
+    @keyframes twinkle {
+      from { opacity: 0.45; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Warm golden glow on main cards */
+    .festive-card {
+      box-shadow: 0 10px 30px -10px rgba(251, 191, 36, 0.12), 0 0 0 1px rgba(251, 191, 36, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slatebg text-slate-100 selection:bg-accentGold/30 selection:text-white">
+
+  <!-- Gentle Falling Snow Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Festive Fairy Lights -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-2xl bg-cardbg border border-accentPine/50 px-5 py-3 shadow-2xl text-base font-medium text-white flex items-center gap-3">
+    <span id="toast-icon" class="text-xl">🎄</span>
+    <span id="toast-msg">Nice job!</span>
+  </div>
+
+  <!-- Word Tooltip Modal for Stage 5 -->
+  <div id="word-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4" onclick="closeWordModal()">
+    <div class="w-full max-w-md rounded-3xl bg-cardbg border border-slate-700 p-6 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-accentGold">Holiday Vocabulary Helper</span>
+          <h3 id="wm-word" class="text-3xl font-extrabold text-white mt-1">Word</h3>
+        </div>
+        <button onclick="closeWordModal()" class="rounded-xl bg-slate-800 hover:bg-slate-700 p-2 text-slate-300 transition" aria-label="Close">✕</button>
+      </div>
+      <p id="wm-trans" class="text-xl text-accentPine font-semibold mt-4">Переклад</p>
+      <p id="wm-def" class="text-base text-slate-300 mt-2 leading-relaxed">Definition</p>
+      <div class="mt-5 flex items-center gap-3">
+        <button id="wm-speak-btn" class="inline-flex items-center gap-2 rounded-2xl bg-accentIce/20 hover:bg-accentIce/30 border border-accentIce/50 px-5 py-3 text-accentIce font-bold transition">
+          🔊 Слухати вимову
+        </button>
+        <button onclick="speakText(document.getElementById('wm-word').textContent, 0.72)" class="inline-flex items-center gap-2 rounded-2xl bg-slate-800 hover:bg-slate-700 px-4 py-3 text-slate-200 font-semibold transition">
+          🐢 Повільно
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-slatebg/90 backdrop-blur-md border-b border-accentGold/25 shadow-lg pt-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-2">
+      <!-- Top Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-accentRed via-rose-500 to-accentGold flex items-center justify-center text-2xl shadow-lg shadow-accentRed/25 ring-2 ring-accentGold/40">
+            🎄
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-emerald-200 leading-tight">
+              ✨ After Christmas: Cozy Memories &amp; Gift Drama
+            </h1>
+            <p class="text-xs sm:text-sm text-amber-200/80">
+              ❄️ Post-Holiday Recap • Level A2 • 120 min Interactive Lesson
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- XP Badge -->
+          <div class="flex items-center gap-2 rounded-2xl bg-cardbg border border-slate-700/80 px-4 py-2">
+            <span class="text-lg">⭐</span>
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold leading-none">XP Score</div>
+              <div id="xp-display" class="text-lg font-extrabold text-accentGold leading-tight">0</div>
+            </div>
+          </div>
+
+          <!-- Stage Counter -->
+          <div class="hidden sm:flex items-center gap-2 rounded-2xl bg-cardbg border border-slate-700/80 px-4 py-2">
+            <span class="text-lg">❄️</span>
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold leading-none">Stage</div>
+              <div id="stage-indicator" class="text-lg font-extrabold text-accentPine leading-tight">1 / 6</div>
+            </div>
+          </div>
+
+          <!-- Finish Button -->
+          <button onclick="finishLesson()" class="rounded-2xl bg-gradient-to-r from-accentRed to-accentGold hover:opacity-95 px-4 py-2.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-accentRed/20 transition">
+            🎉 Finish
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-3">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-accentPine via-accentGold to-accentRed transition-all duration-500" style="width: 16.66%;"></div>
+      </div>
+
+      <!-- Stage Tabs -->
+      <nav id="stage-nav" class="flex items-center gap-2 overflow-x-auto pb-2" aria-label="Lesson stages"></nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== STAGE 1: CHRISTMAS RECAP WHEEL ==================== -->
+    <section id="stage-1" class="stage-panel">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-accentPine/15 border border-accentPine/40 px-3.5 py-1 text-sm font-bold text-accentPine mb-2">
+            🎄 Stage 1 • 15 min • Warm-up Recap
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">How Was Your Christmas? 🎁</h2>
+          <p class="text-slate-300 mt-1 text-lg">Різдво вже минуло! Крути колесо та розкажи, як пройшли твої свята у Past Simple.</p>
+        </div>
+        <button onclick="markStageDone(1, 50)" class="rounded-2xl bg-cardbg hover:bg-cardhover border border-accentPine/50 px-5 py-2.5 text-accentPine font-bold transition">
+          ✓ Завершити Stage 1 (+50 XP)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Wheel -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <div class="relative w-full max-w-[380px] aspect-square flex items-center justify-center">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 text-4xl drop-shadow-lg select-none" style="color:#fbbf24;">▼</div>
+            <svg id="wheel-svg" viewBox="0 0 400 400" class="w-full h-full drop-shadow-2xl rounded-full border-4 border-slate-700"></svg>
+            <button onclick="spinWheel()" class="absolute w-20 h-20 rounded-full bg-slatebg border-4 border-accentGold text-accentGold font-extrabold text-base shadow-xl hover:scale-105 active:scale-95 transition flex items-center justify-center">
+              SPIN!
+            </button>
+          </div>
+          <button onclick="spinWheel()" class="mt-6 w-full max-w-xs rounded-2xl bg-gradient-to-r from-accentPine to-emerald-400 hover:brightness-110 active:scale-[0.98] px-8 py-4 text-slate-950 font-extrabold text-xl shadow-xl shadow-accentPine/25 transition">
+            🎲 Крутити колесо!
+          </button>
+        </div>
+
+        <!-- Question Card -->
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl bg-cardbg border border-slate-700/80 p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span id="wheel-q-badge" class="rounded-full bg-accentRed/15 border border-accentRed/40 px-3 py-1 text-sm font-bold text-accentRed">
+                Holiday Question #1
+              </span>
+              <button onclick="speakText(document.getElementById('wheel-q-text').textContent, 0.92, this)" class="inline-flex items-center gap-2 rounded-xl bg-accentIce/15 hover:bg-accentIce/25 border border-accentIce/40 px-4 py-2 text-accentIce font-bold text-base transition">
+                🔊 Озвучити
+              </button>
+            </div>
+
+            <h3 id="wheel-q-text" class="text-2xl sm:text-3xl font-bold text-white leading-snug min-h-[110px]">
+              Press "SPIN!" to talk about how your Christmas went! ✨
+            </h3>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button onclick="document.getElementById('wheel-hint-box').classList.toggle('hidden')" class="rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 px-5 py-3 text-slate-100 font-semibold transition">
+                💡 Show Hint (A2)
+              </button>
+              <button onclick="addXP(15, 'Lovely holiday story! +15 XP')" class="rounded-2xl bg-accentGold/15 hover:bg-accentGold/25 border border-accentGold/50 px-5 py-3 text-accentGold font-bold transition">
+                ⭐ Answered! (+15 XP)
+              </button>
+            </div>
+
+            <div id="wheel-hint-box" class="hidden mt-5 rounded-2xl bg-slatebg/80 border border-accentGold/30 p-5">
+              <p class="text-sm font-bold uppercase tracking-wider text-accentGold mb-2">Useful Sentence Starters (Past Simple):</p>
+              <ul id="wheel-hint-list" class="space-y-2 text-slate-200 text-lg list-disc list-inside"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: HOLIDAY VOCAB UPGRADE ==================== -->
+    <section id="stage-2" class="stage-panel hidden">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-accentGold/15 border border-accentGold/40 px-3.5 py-1 text-sm font-bold text-accentGold mb-2">
+            ✨ Stage 2 • 20 min • Real-Life Holiday Vocabulary
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Post-Christmas Vocab &amp; Vibes</h2>
+          <p class="text-slate-300 mt-1 text-lg">12 живих фраз про свята, подарунки та відпочинок. Натискай на картку, щоб перевернути ↻</p>
+        </div>
+        <button onclick="markStageDone(2, 60)" class="rounded-2xl bg-cardbg hover:bg-cardhover border border-accentPine/50 px-5 py-2.5 text-accentPine font-bold transition">
+          ✓ Завершити Stage 2 (+60 XP)
+        </button>
+      </div>
+
+      <!-- Flip Cards Grid -->
+      <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-12"></div>
+
+      <!-- Mini-Game: Match the Vibe -->
+      <div class="rounded-3xl bg-cardbg border border-slate-700/80 p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">🎮 Mini-Game: Match the Holiday Vibe</h3>
+            <p class="text-slate-300 mt-1">Обери ситуацію зліва, а потім відповідну фразу справа!</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="match-score" class="rounded-xl bg-slatebg border border-slate-700 px-4 py-2 font-bold text-accentGold">Matched: 0 / 6</span>
+            <button onclick="initMatchGame()" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-4 py-2 font-semibold text-slate-200 transition">🔄 Reset</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div id="match-situations" class="space-y-3"></div>
+          <div id="match-phrases" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: GRAMMAR IN ACTION ==================== -->
+    <section id="stage-3" class="stage-panel hidden">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-accentRed/15 border border-accentRed/40 px-3.5 py-1 text-sm font-bold text-accentRed mb-2">
+            ⚡ Stage 3 • 20 min • Grammar in Action
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Christmas Memories in Past Simple</h2>
+          <p class="text-slate-300 mt-1 text-lg">Past Simple + <span class="text-accentIce font-bold">so / because</span> + <span class="text-accentGold font-bold">too much / enough</span> — без нудних таблиць!</p>
+        </div>
+        <button onclick="markStageDone(3, 70)" class="rounded-2xl bg-cardbg hover:bg-cardhover border border-accentPine/50 px-5 py-2.5 text-accentPine font-bold transition">
+          ✓ Завершити Stage 3 (+70 XP)
+        </button>
+      </div>
+
+      <!-- Quick Cheat Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div class="rounded-2xl bg-cardbg border border-accentPine/30 p-5">
+          <div class="font-extrabold text-accentPine text-lg">1. Past Simple</div>
+          <p class="text-slate-300 text-base mt-1">Різдво минуло: <em class="text-white">spent, ate, got, wrapped, stayed</em></p>
+        </div>
+        <div class="rounded-2xl bg-cardbg border border-accentIce/30 p-5">
+          <div class="font-extrabold text-accentIce text-lg">2. so / because</div>
+          <p class="text-slate-300 text-base mt-1"><b class="text-white">because</b> = причина • <b class="text-white">so</b> = наслідок</p>
+        </div>
+        <div class="rounded-2xl bg-cardbg border border-accentGold/30 p-5">
+          <div class="font-extrabold text-accentGold text-lg">3. too / enough</div>
+          <p class="text-slate-300 text-base mt-1"><b class="text-white">too much</b> + їжа • <b class="text-white">big enough</b> (достатньо великий)</p>
+        </div>
+      </div>
+
+      <!-- Sentence Builder -->
+      <div class="rounded-3xl bg-cardbg border border-slate-700/80 p-6 sm:p-8 shadow-2xl mb-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-2xl font-extrabold text-white">🧩 Sentence Builder</h3>
+          <span id="builder-counter" class="rounded-full bg-slatebg border border-slate-700 px-4 py-1.5 text-sm font-bold text-accentGold">1 / 4</span>
+        </div>
+        <p id="builder-prompt" class="text-slate-300 mb-5 text-lg"></p>
+
+        <div id="builder-answer" class="min-h-[72px] rounded-2xl bg-slatebg border-2 border-dashed border-slate-600 p-3 flex flex-wrap gap-2 items-center mb-5"></div>
+        <div id="builder-bank" class="flex flex-wrap gap-2.5 mb-6"></div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="checkBuilder()" class="rounded-2xl bg-accentPine hover:brightness-110 px-6 py-3 text-slate-950 font-extrabold transition">✅ Перевірити</button>
+          <button onclick="renderBuilder()" class="rounded-2xl bg-slate-800 hover:bg-slate-700 px-5 py-3 text-slate-200 font-semibold transition">↩️ Очистити</button>
+          <button onclick="nextBuilder()" class="rounded-2xl bg-accentGold/20 hover:bg-accentGold/30 border border-accentGold/40 px-5 py-3 text-accentGold font-bold transition">Далі →</button>
+          <button onclick="speakText(builderData[builderIdx].target, 0.92, this)" class="rounded-2xl bg-slate-800 hover:bg-slate-700 px-4 py-3 text-accentIce font-bold transition" title="Озвучити">🔊</button>
+        </div>
+        <div id="builder-feedback" class="hidden mt-4 rounded-2xl p-4 font-semibold text-base"></div>
+      </div>
+
+      <!-- Fix the Holiday Drama -->
+      <div>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-5">🎄 Fix the Holiday Drama (8 Cases)</h3>
+        <div id="drama-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: ROLEPLAY SIMULATOR ==================== -->
+    <section id="stage-4" class="stage-panel hidden">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-accentIce/15 border border-accentIce/40 px-3.5 py-1 text-sm font-bold text-accentIce mb-2">
+            🎭 Stage 4 • 25 min • Roleplay Simulator
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Post-Christmas Chats &amp; Gift Return</h2>
+          <p class="text-slate-300 mt-1 text-lg">Обери сценарій, читай репліки, слухай вимову та відповідай вголос із таймером.</p>
+        </div>
+        <button onclick="markStageDone(4, 80)" class="rounded-2xl bg-cardbg hover:bg-cardhover border border-accentPine/50 px-5 py-2.5 text-accentPine font-bold transition">
+          ✓ Завершити Stage 4 (+80 XP)
+        </button>
+      </div>
+
+      <div id="scenario-tabs" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 rounded-3xl bg-cardbg border border-slate-700/80 overflow-hidden shadow-2xl flex flex-col">
+          <div class="bg-slate-900/90 border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div id="rp-avatar" class="w-11 h-11 rounded-full bg-accentGold/20 flex items-center justify-center text-2xl">🎁</div>
+              <div>
+                <h3 id="rp-title" class="font-extrabold text-white text-lg">Returning an Ugly Sweater</h3>
+                <p class="text-xs text-accentPine font-semibold">● Online — Live Roleplay</p>
+              </div>
+            </div>
+            <button onclick="selectScenario(activeScenarioIdx)" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-3.5 py-2 text-sm font-semibold text-slate-300 transition">🔄 Restart</button>
+          </div>
+
+          <div id="rp-chat-area" class="flex-1 p-5 sm:p-6 space-y-4 min-h-[300px] max-h-[460px] overflow-y-auto bg-slatebg/40"></div>
+
+          <div class="p-4 sm:p-5 bg-slate-900/90 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="nextRoleplayStep()" id="rp-next-btn" class="rounded-2xl bg-gradient-to-r from-accentPine to-emerald-400 hover:brightness-110 px-6 py-3 text-slate-950 font-extrabold transition">
+              💬 Показати наступну репліку
+            </button>
+            <button onclick="document.getElementById('rp-starters-box').classList.toggle('hidden')" class="rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 px-5 py-3 text-slate-100 font-semibold transition">
+              💡 Sentence Starters
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-5">
+          <!-- Talking Timer -->
+          <div class="rounded-3xl bg-cardbg border border-slate-700/80 p-6 shadow-xl text-center">
+            <div class="text-sm font-bold uppercase tracking-wider text-accentRed mb-2">⏱️ Talking Timer</div>
+            <div id="rp-timer-display" class="text-5xl font-extrabold text-white tabular-nums my-3">01:30</div>
+            <div class="flex flex-wrap justify-center gap-2 mt-4">
+              <button onclick="startTimer('rp', 60)" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-3.5 py-2 text-sm font-bold text-slate-200 transition">1 min</button>
+              <button onclick="startTimer('rp', 90)" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-3.5 py-2 text-sm font-bold text-slate-200 transition">1.5 min</button>
+              <button onclick="startTimer('rp', 120)" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-3.5 py-2 text-sm font-bold text-slate-200 transition">2 min</button>
+              <button onclick="stopTimer('rp')" class="rounded-xl bg-accentRed/20 hover:bg-accentRed/30 border border-accentRed/40 px-3.5 py-2 text-sm font-bold text-accentRed transition">Stop</button>
+            </div>
+          </div>
+
+          <div id="rp-starters-box" class="rounded-3xl bg-cardbg border border-accentGold/30 p-6 shadow-xl">
+            <h4 class="text-base font-extrabold text-accentGold uppercase tracking-wider mb-3">💡 Sentence Starters (A2)</h4>
+            <ul id="rp-starters-list" class="space-y-2.5 text-slate-200 text-base"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: READING & MYSTERY ==================== -->
+    <section id="stage-5" class="stage-panel hidden">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-accentPine/15 border border-accentPine/40 px-3.5 py-1 text-sm font-bold text-accentPine mb-2">
+            🕵️‍♀️ Stage 5 • 20 min • Reading &amp; Mystery
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">The Secret Santa Disaster 🎅</h2>
+          <p class="text-slate-300 mt-1 text-lg">Клікай на підкреслені слова, щоб побачити переклад та почути вимову 🔊.</p>
+        </div>
+        <button onclick="markStageDone(5, 80)" class="rounded-2xl bg-cardbg hover:bg-cardhover border border-accentPine/50 px-5 py-2.5 text-accentPine font-bold transition">
+          ✓ Завершити Stage 5 (+80 XP)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <div class="lg:col-span-7 rounded-3xl bg-cardbg border border-slate-700/80 p-6 sm:p-8 shadow-2xl">
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <span class="rounded-full bg-accentRed/15 border border-accentRed/40 px-3.5 py-1 text-sm font-bold text-accentRed">
+              Christmas Case #25 • The Wrong Present 🎁
+            </span>
+            <button onclick="speakText(document.getElementById('story-text').innerText, 0.9, this)" class="inline-flex items-center gap-2 rounded-xl bg-accentIce/15 hover:bg-accentIce/25 border border-accentIce/40 px-4 py-2 text-accentIce font-bold text-sm transition">
+              🔊 Озвучити історію
+            </button>
+          </div>
+
+          <div id="story-text" class="space-y-5 text-lg sm:text-xl leading-relaxed text-slate-200">
+            <p>
+              This year, our family played <button class="underline decoration-accentGold decoration-2 underline-offset-4 text-accentGold font-semibold hover:text-white transition" onclick="openWordModal('Secret Santa', 'Таємний Санта', 'A game where everyone buys a Christmas gift for one random person without saying who it is.')">Secret Santa</button> on Christmas Eve. There was only one rule: the gift had to cost around $25 and be wrapped in red paper.
+            </p>
+            <p>
+              After a huge dinner, everyone sat near the fireplace and started <button class="underline decoration-accentGold decoration-2 underline-offset-4 text-accentGold font-semibold hover:text-white transition" onclick="openWordModal('unwrapping', 'розгортання (подарунка)', 'Opening the paper around a present.')">unwrapping</button> their presents. My aunt got a cozy candle, my cousin got wireless headphones, and then it was my dad’s turn. He opened a heavy red box… and found a bright pink <button class="underline decoration-accentGold decoration-2 underline-offset-4 text-accentGold font-semibold hover:text-white transition" onclick="openWordModal('yoga mat', 'килимок для йоги', 'A soft mat used for stretching and yoga exercises.')">yoga mat</button> and lavender bath bombs!
+            </p>
+            <p>
+              The whole room laughed! Dad smiled and said, “Well, I always wanted to be more <button class="underline decoration-accentGold decoration-2 underline-offset-4 text-accentGold font-semibold hover:text-white transition" onclick="openWordModal('flexible', 'гнучкий', 'Able to bend easily without breaking.')">flexible</button>!” Then my sister opened her gift — and pulled out a giant box of fishing hooks and dark winter socks!
+            </p>
+            <p>
+              Suddenly, my brother turned red. “My bad!” he shouted. “I wrapped the gifts at 2:00 AM without my glasses, so I mixed up the <button class="underline decoration-accentGold decoration-2 underline-offset-4 text-accentGold font-semibold hover:text-white transition" onclick="openWordModal('name tags', 'іменні бірки / наліпки', 'Small cards showing who a gift is for.')">name tags</button>!” In the end, they swapped presents, laughed all night, and agreed it was the funniest Christmas ever.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-3xl bg-cardbg border border-slate-700/80 p-6 shadow-2xl">
+          <h3 class="text-2xl font-extrabold text-white mb-4">🔍 Story Check &amp; Discussion</h3>
+          <div id="detective-quiz" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 6: HOT TAKES ==================== -->
+    <section id="stage-6" class="stage-panel hidden">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-accentRed/15 border border-accentRed/40 px-3.5 py-1 text-sm font-bold text-accentRed mb-2">
+            🔥 Stage 6 • 20 min • Final Speaking Game
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Christmas Hot Takes &amp; Wrap-Up</h2>
+          <p class="text-slate-300 mt-1 text-lg">Обери сторону, говори 60–90 сек і зароби бонус за використані фрази зі Stage 2!</p>
+        </div>
+        <button onclick="finishLesson()" class="rounded-2xl bg-gradient-to-r from-accentPine to-emerald-400 hover:brightness-110 px-6 py-3 text-slate-950 font-extrabold shadow-lg transition">
+          🏆 Завершити весь урок!
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <div class="lg:col-span-8">
+          <div class="rounded-3xl bg-gradient-to-br from-cardbg to-slate-900 border border-slate-700 p-7 sm:p-10 shadow-2xl">
+            <div class="flex items-center justify-between gap-3 mb-6">
+              <span id="ht-counter" class="rounded-full bg-accentGold/15 border border-accentGold/40 px-4 py-1 text-sm font-bold text-accentGold">Card 1 / 10</span>
+              <span id="ht-type" class="rounded-full bg-accentRed/15 border border-accentRed/40 px-4 py-1 text-sm font-bold text-accentRed">Would You Rather?</span>
+            </div>
+
+            <div class="min-h-[160px] flex flex-col justify-center">
+              <h3 id="ht-question" class="text-2xl sm:text-4xl font-extrabold text-white leading-tight"></h3>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <button onclick="prevHotTake()" class="rounded-2xl bg-slate-800 hover:bg-slate-700 px-5 py-3.5 text-slate-200 font-bold transition">← Prev</button>
+              <button onclick="nextHotTake()" class="rounded-2xl bg-gradient-to-r from-accentGold to-amber-400 hover:brightness-110 px-7 py-3.5 text-slate-950 font-extrabold text-lg shadow-lg shadow-accentGold/20 transition">Next Card →</button>
+              <button onclick="speakText(document.getElementById('ht-question').textContent, 0.92, this)" class="rounded-2xl bg-slate-800 hover:bg-slate-700 border border-accentIce/40 px-5 py-3.5 text-accentIce font-bold transition">🔊 Озвучити</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-5">
+          <div class="rounded-3xl bg-cardbg border border-slate-700/80 p-6 shadow-xl text-center">
+            <div class="text-sm font-bold uppercase tracking-wider text-accentIce mb-1">🎙️ Speaking Timer</div>
+            <div id="ht-timer-display" class="text-5xl font-extrabold text-white tabular-nums my-3">01:00</div>
+            <div class="flex justify-center gap-2 mt-4">
+              <button onclick="startTimer('ht', 60)" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-4 py-2 font-bold text-slate-100 transition">60 sec</button>
+              <button onclick="startTimer('ht', 90)" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-4 py-2 font-bold text-slate-100 transition">90 sec</button>
+              <button onclick="stopTimer('ht')" class="rounded-xl bg-accentRed/20 hover:bg-accentRed/30 border border-accentRed/40 px-4 py-2 font-bold text-accentRed transition">Stop</button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-cardbg border border-accentPine/40 p-6 shadow-xl">
+            <h4 class="text-lg font-extrabold text-accentPine mb-2">✨ Bonus Words Challenge</h4>
+            <p class="text-sm text-slate-300 mb-3">Використай будь-які 2 фрази зі Stage 2 у своїй відповіді:</p>
+            <div id="bonus-words-chips" class="flex flex-wrap gap-2 mb-4"></div>
+            <button onclick="addXP(50, 'Holiday Speaking Star! +50 XP 🎉')" class="w-full rounded-2xl bg-accentPine hover:brightness-110 py-3 text-slate-950 font-extrabold transition shadow-lg shadow-accentPine/20">
+              ⭐ +50 XP (Використано!)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-400">
+      <span>🎄 After Christmas: Cozy Memories &amp; Gift Drama • Level A2</span>
+      <span>Audio works strictly on button click (🔊 Web Speech API)</span>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------- STATE ----------
+    let currentStage = 1;
+    let xp = 0;
+    const completedStages = new Set();
+
+    const stagesMeta = [
+      { id: 1, title: 'Recap Wheel', icon: '🎄', time: '15m' },
+      { id: 2, title: 'Holiday Vocab', icon: '✨', time: '20m' },
+      { id: 3, title: 'Past Simple', icon: '⚡', time: '20m' },
+      { id: 4, title: 'Roleplay Chat', icon: '🎁', time: '25m' },
+      { id: 5, title: 'Secret Santa', icon: '🕵️', time: '20m' },
+      { id: 6, title: 'Hot Takes', icon: '🔥', time: '20m' },
+    ];
+
+    // ---------- AUDIO (ONLY ON CLICK) ----------
+    let activeSpeakBtn = null;
+    function speakText(text, rate = 0.94, btnEl = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Ваш браузер не підтримує озвучку 😢', '⚠️');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      if (activeSpeakBtn) {
+        activeSpeakBtn.classList.remove('speaking-btn');
+        activeSpeakBtn = null;
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = rate;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.startsWith('en-US')) || voices.find(v => v.lang.startsWith('en'));
+      if (enVoice) utter.voice = enVoice;
+      if (btnEl) {
+        activeSpeakBtn = btnEl;
+        btnEl.classList.add('speaking-btn');
+        utter.onend = () => btnEl.classList.remove('speaking-btn');
+        utter.onerror = () => btnEl.classList.remove('speaking-btn');
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ---------- TOAST & XP ----------
+    let toastTimer = null;
+    function showToast(msg, icon = '🎄') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function addXP(amount, message = null) {
+      xp += amount;
+      document.getElementById('xp-display').textContent = xp;
+      if (message) showToast(message, '⭐');
+    }
+
+    function markStageDone(stageId, reward) {
+      if (!completedStages.has(stageId)) {
+        completedStages.add(stageId);
+        addXP(reward, `Stage ${stageId} completed! +${reward} XP`);
+        renderNav();
+      } else {
+        showToast(`Stage ${stageId} already completed!`, '✅');
+      }
+      if (stageId < 6) setTimeout(() => goToStage(stageId + 1), 650);
+    }
+
+    // ---------- NAVIGATION ----------
+    function renderNav() {
+      document.getElementById('stage-nav').innerHTML = stagesMeta.map(s => {
+        const isActive = s.id === currentStage;
+        const isDone = completedStages.has(s.id);
+        return `
+          <button onclick="goToStage(${s.id})"
+            class="shrink-0 flex items-center gap-2 rounded-2xl px-4 py-2 text-sm sm:text-base font-bold border transition
+            ${isActive
+              ? 'bg-accentGold text-slate-950 border-accentGold shadow-md shadow-accentGold/25'
+              : isDone
+                ? 'bg-accentPine/15 text-accentPine border-accentPine/40 hover:bg-accentPine/25'
+                : 'bg-cardbg text-slate-300 border-slate-700 hover:bg-cardhover'}">
+            <span>${isDone && !isActive ? '✅' : s.icon}</span>
+            <span>${s.id}. ${s.title}</span>
+            <span class="text-xs opacity-75">(${s.time})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function goToStage(id) {
+      currentStage = id;
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`stage-${id}`).classList.remove('hidden');
+      document.getElementById('stage-indicator').textContent = `${id} / 6`;
+      document.getElementById('progress-bar').style.width = `${(id / 6) * 100}%`;
+      renderNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- STAGE 1: CHRISTMAS RECAP WHEEL ----------
+    const wheelQuestions = [
+      {
+        label: 'How It Went',
+        q: 'How did you spend Christmas this year? Was it cozy or crazy?',
+        color: '#34d399',
+        hints: ['I spent Christmas with...', 'It was really cozy because...', 'We stayed home and...']
+      },
+      {
+        label: 'Best Food',
+        q: 'What was the BEST food or dessert you ate on Christmas?',
+        color: '#fbbf24',
+        hints: ['The best dish was...', 'I ate too much...', 'My favorite dessert was...']
+      },
+      {
+        label: 'Best Gift',
+        q: 'What was the nicest gift you received OR gave this year?',
+        color: '#fb7185',
+        hints: ['I got a lovely...', 'I gave my friend...', 'It was special because...']
+      },
+      {
+        label: 'Funny Moment',
+        q: 'Did anything funny or unexpected happen during the holidays?',
+        color: '#38bdf8',
+        hints: ['Yes! One funny thing was...', 'We laughed so hard when...', 'Nothing crazy happened, just...']
+      },
+      {
+        label: 'Movies & Music',
+        q: 'Did you watch any Christmas movies or listen to holiday songs?',
+        color: '#a78bfa',
+        hints: ['I watched Home Alone...', 'I always watch...', 'I listened to classic songs...']
+      },
+      {
+        label: 'Next Year',
+        q: 'If you could change one thing about your Christmas, what would it be?',
+        color: '#f472b6',
+        hints: ['I would travel to...', 'I would sleep more!', 'I would cook less food...']
+      },
+      {
+        label: 'Tree & Decor',
+        q: 'Did you put up a Christmas tree? When are you taking it down?',
+        color: '#2dd4bf',
+        hints: ['Yes, we decorated it on...', 'No, this year I skipped it.', 'I will keep it until January!']
+      },
+      {
+        label: 'Holiday Rating',
+        q: 'Rate your Christmas from 1 to 10 — and explain why!',
+        color: '#60a5fa',
+        hints: ['I give it an 8 out of 10 because...', 'It was peaceful and relaxing.', 'I felt a bit tired, so...']
+      }
+    ];
+
+    let wheelAngle = 0;
+    let isSpinning = false;
+
+    function buildWheelSVG() {
+      const svg = document.getElementById('wheel-svg');
+      const cx = 200, cy = 200, r = 190;
+      const n = wheelQuestions.length;
+      const slice = (2 * Math.PI) / n;
+      let html = '';
+      wheelQuestions.forEach((item, i) => {
+        const start = i * slice - Math.PI / 2;
+        const end = start + slice;
+        const x1 = cx + r * Math.cos(start), y1 = cy + r * Math.sin(start);
+        const x2 = cx + r * Math.cos(end), y2 = cy + r * Math.sin(end);
+        const midAngle = start + slice / 2;
+        const tx = cx + (r * 0.62) * Math.cos(midAngle);
+        const ty = cy + (r * 0.62) * Math.sin(midAngle);
+        const rotDeg = (midAngle * 180) / Math.PI;
+        html += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z" fill="${item.color}" stroke="#0b1220" stroke-width="3" />`;
+        html += `<text x="${tx}" y="${ty}" fill="#0b1220" font-size="14" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rotDeg}, ${tx}, ${ty})">${i + 1}. ${item.label}</text>`;
+      });
+      svg.innerHTML = html;
+    }
+
+    function spinWheel() {
+      if (isSpinning) return;
+      isSpinning = true;
+      const chosen = Math.floor(Math.random() * wheelQuestions.length);
+      const sliceDeg = 360 / wheelQuestions.length;
+      const targetAngle = 360 - (chosen * sliceDeg + sliceDeg / 2);
+      wheelAngle = wheelAngle - (wheelAngle % 360) + 5 * 360 + targetAngle;
+      document.getElementById('wheel-svg').style.transform = `rotate(${wheelAngle}deg)`;
+      setTimeout(() => {
+        isSpinning = false;
+        const item = wheelQuestions[chosen];
+        document.getElementById('wheel-q-badge').textContent = `Question #${chosen + 1} • ${item.label}`;
+        document.getElementById('wheel-q-text').textContent = item.q;
+        document.getElementById('wheel-hint-list').innerHTML = item.hints.map(h => `<li>${h}</li>`).join('');
+        document.getElementById('wheel-hint-box').classList.add('hidden');
+        addXP(10, 'Wheel spun!');
+      }, 4200);
+    }
+
+    // ---------- STAGE 2: VOCAB CARDS & MATCH ----------
+    const vocabList = [
+      { phrase: 'cozy vibes', uk: 'затишна атмосфера', ex: 'We stayed home and enjoyed cozy vibes.' },
+      { phrase: 'I got stuffed', uk: 'я об’їлася', ex: 'After Christmas dinner, I got stuffed!' },
+      { phrase: 'wrap gifts', uk: 'загортати подарунки', ex: 'I wrapped gifts late on Christmas Eve.' },
+      { phrase: 'leftovers', uk: 'залишки їжі після свята', ex: 'We ate holiday leftovers for three days!' },
+      { phrase: 'exchange a gift', uk: 'обміняти подарунок', ex: 'I want to exchange this sweater for a larger size.' },
+      { phrase: 'sold out', uk: 'усе розпродано', ex: 'The best perfumes were sold out after Christmas.' },
+      { phrase: 'sleep in', uk: 'поспати довше / виспатися', ex: 'On December 26, I finally slept in!' },
+      { phrase: 'catch up with family', uk: 'поспілкуватися з рідними', ex: 'It was great to catch up with my family.' },
+      { phrase: 'festive mood', uk: 'святковий настрій', ex: 'Hot chocolate always puts me in a festive mood.' },
+      { phrase: 'spend a fortune', uk: 'витратити купу грошей', ex: 'I spent a fortune on gifts this year!' },
+      { phrase: 'worth it', uk: 'вартує того', ex: 'Cooking took 4 hours, but it was worth it!' },
+      { phrase: 'chill on the sofa', uk: 'відпочивати на дивані', ex: 'After dinner, we just chilled on the sofa.' },
+    ];
+
+    function renderVocabCards() {
+      document.getElementById('vocab-grid').innerHTML = vocabList.map((item, i) => `
+        <div class="perspective h-56 cursor-pointer group" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner rounded-3xl">
+            <div class="flip-front rounded-3xl bg-cardbg border border-slate-700 group-hover:border-accentGold/70 p-5 flex flex-col justify-between shadow-lg transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">#${i + 1} Phrase</span>
+                <button onclick="event.stopPropagation(); speakText('${item.phrase.replace(/'/g, "\\'")}', 0.92, this)"
+                  class="rounded-xl bg-accentIce/15 hover:bg-accentIce/30 border border-accentIce/40 px-3 py-1.5 text-accentIce font-bold text-base transition">🔊</button>
+              </div>
+              <div class="text-center"><h4 class="text-2xl font-extrabold text-white leading-snug">${item.phrase}</h4></div>
+              <div class="text-center text-xs text-slate-400 font-medium">Tap to flip ↻</div>
+            </div>
+            <div class="flip-back rounded-3xl bg-slate-900 border-2 border-accentPine/60 p-5 flex flex-col justify-between shadow-xl">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-accentPine">Translation</span>
+                <button onclick="event.stopPropagation(); speakText('${item.ex.replace(/'/g, "\\'")}', 0.9, this)"
+                  class="rounded-xl bg-accentPine/15 hover:bg-accentPine/30 border border-accentPine/40 px-3 py-1.5 text-accentPine font-bold text-base transition">🔊</button>
+              </div>
+              <div>
+                <p class="text-xl font-bold text-accentPine mb-2">${item.uk}</p>
+                <p class="text-sm text-slate-200 italic leading-snug">“${item.ex}”</p>
+              </div>
+              <div class="text-center text-xs text-slate-400">Tap to flip back ↺</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const matchPairs = [
+      { id: 1, sit: '🍰 You ate way too much holiday cake and dinner!', phrase: 'I got stuffed' },
+      { id: 2, sit: '🛏️ You stayed in bed until 11:30 AM after Christmas.', phrase: 'sleep in' },
+      { id: 3, sit: '🥗 Eating the Christmas salad again on December 27.', phrase: 'leftovers' },
+      { id: 4, sit: '🛍️ The shop has zero candles left on the shelf.', phrase: 'sold out' },
+      { id: 5, sit: '💸 Buying presents made your bank account cry.', phrase: 'spend a fortune' },
+      { id: 6, sit: '🕯️ Blankets, warm tea, lights, and a movie.', phrase: 'cozy vibes' },
+    ];
+
+    let selectedSit = null;
+    let matchedCount = 0;
+    const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+
+    function initMatchGame() {
+      selectedSit = null;
+      matchedCount = 0;
+      document.getElementById('match-score').textContent = 'Matched: 0 / 6';
+      document.getElementById('match-situations').innerHTML = shuffle(matchPairs).map(p => `
+        <button data-id="${p.id}" onclick="selectSituation(this)"
+          class="match-sit-btn w-full text-left rounded-2xl bg-slatebg border border-slate-700 hover:border-accentGold p-4 text-base sm:text-lg text-slate-100 font-medium transition">${p.sit}</button>
+      `).join('');
+      document.getElementById('match-phrases').innerHTML = shuffle(matchPairs).map(p => `
+        <button data-id="${p.id}" onclick="selectPhrase(this)"
+          class="match-phr-btn w-full text-left rounded-2xl bg-slatebg border border-slate-700 hover:border-accentIce p-4 text-base sm:text-lg text-white font-bold transition">${p.phrase}</button>
+      `).join('');
+    }
+
+    function selectSituation(btn) {
+      if (btn.disabled) return;
+      document.querySelectorAll('.match-sit-btn').forEach(b => b.classList.remove('border-accentGold', 'bg-accentGold/15'));
+      btn.classList.add('border-accentGold', 'bg-accentGold/15');
+      selectedSit = btn;
+    }
+
+    function selectPhrase(btn) {
+      if (btn.disabled || !selectedSit) {
+        if (!selectedSit) showToast('Спочатку обери ситуацію зліва!', '👈');
+        return;
+      }
+      if (selectedSit.dataset.id === btn.dataset.id) {
+        selectedSit.disabled = btn.disabled = true;
+        selectedSit.classList.remove('border-accentGold', 'bg-accentGold/15');
+        selectedSit.classList.add('border-accentPine', 'bg-accentPine/15', 'text-accentPine', 'opacity-80');
+        btn.classList.add('border-accentPine', 'bg-accentPine/15', 'text-accentPine', 'opacity-80');
+        matchedCount++;
+        document.getElementById('match-score').textContent = `Matched: ${matchedCount} / 6`;
+        selectedSit = null;
+        addXP(15, 'Perfect match! +15 XP');
+      } else {
+        btn.classList.add('border-accentRed', 'bg-accentRed/20');
+        setTimeout(() => btn.classList.remove('border-accentRed', 'bg-accentRed/20'), 550);
+        showToast('Спробуй іншу фразу!', '🤔');
+      }
+    }
+
+    // ---------- STAGE 3: GRAMMAR ----------
+    const builderData = [
+      { prompt: 'Я залишилася вдома на Різдво, тому що було занадто холодно.', words: ['I', 'stayed', 'home', 'because', 'it', 'was', 'too', 'cold'], target: 'I stayed home because it was too cold' },
+      { prompt: 'Ми з’їли занадто багато їжі, тож просто відпочивали на дивані.', words: ['We', 'ate', 'too', 'much', 'food', 'so', 'we', 'chilled', 'on', 'the', 'sofa'], target: 'We ate too much food so we chilled on the sofa' },
+      { prompt: 'Цей светр був недостатньо великий для мого тата.', words: ['This', 'sweater', 'was', 'not', 'big', 'enough', 'for', 'my', 'dad'], target: 'This sweater was not big enough for my dad' },
+      { prompt: 'Вона купила подарунки рано, тому що не хотіла поспішати.', words: ['She', 'bought', 'gifts', 'early', 'because', 'she', "didn't", 'want', 'stress'], target: "She bought gifts early because she didn't want stress" },
+    ];
+
+    let builderIdx = 0;
+    let builtWords = [];
+
+    function renderBuilder() {
+      const item = builderData[builderIdx];
+      document.getElementById('builder-counter').textContent = `${builderIdx + 1} / ${builderData.length}`;
+      document.getElementById('builder-prompt').textContent = `🇺🇦 ${item.prompt}`;
+      document.getElementById('builder-feedback').classList.add('hidden');
+      builtWords = [];
+      renderBuilderSlots(shuffle(item.words));
+    }
+
+    function renderBuilderSlots(bankWords) {
+      document.getElementById('builder-answer').innerHTML = builtWords.map((w, i) => `
+        <button onclick="removeBuiltWord(${i})" class="rounded-xl bg-accentGold text-slate-950 font-bold px-4 py-2 text-base hover:opacity-90 transition">${w}</button>
+      `).join('');
+      document.getElementById('builder-bank').innerHTML = bankWords.map(w => `
+        <button onclick="addBuiltWord('${w.replace(/'/g, "\\'")}', this)" class="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold px-4 py-2 text-base transition">${w}</button>
+      `).join('');
+    }
+
+    function addBuiltWord(word, btn) {
+      builtWords.push(word);
+      btn.classList.add('opacity-30', 'pointer-events-none');
+      document.getElementById('builder-answer').innerHTML = builtWords.map((w, i) => `
+        <button onclick="removeBuiltWord(${i})" class="rounded-xl bg-accentGold text-slate-950 font-bold px-4 py-2 text-base hover:opacity-90 transition">${w}</button>
+      `).join('');
+    }
+
+    function removeBuiltWord(index) {
+      builtWords.splice(index, 1);
+      const remaining = [...builderData[builderIdx].words];
+      builtWords.forEach(w => { const idx = remaining.indexOf(w); if (idx > -1) remaining.splice(idx, 1); });
+      renderBuilderSlots(remaining);
+    }
+
+    function checkBuilder() {
+      const item = builderData[builderIdx];
+      const fb = document.getElementById('builder-feedback');
+      fb.classList.remove('hidden');
+      if (builtWords.join(' ') === item.target) {
+        fb.className = 'mt-4 rounded-2xl p-4 font-bold text-base bg-accentPine/15 border border-accentPine/50 text-accentPine';
+        fb.textContent = `🎉 Correct! “${item.target}.”`;
+        addXP(20, 'Sentence built perfectly! +20 XP');
+      } else {
+        fb.className = 'mt-4 rounded-2xl p-4 font-bold text-base bg-accentRed/15 border border-accentRed/50 text-accentRed';
+        fb.textContent = `Спробуй ще раз! Підказка: ${item.target}`;
+      }
+    }
+
+    function nextBuilder() {
+      builderIdx = (builderIdx + 1) % builderData.length;
+      renderBuilder();
+    }
+
+    const dramaCases = [
+      { q: 'I ______ too much chocolate on Christmas Day.', opts: ['eat', 'ate', 'eated'], ans: 'ate', exp: 'Past Simple від eat — ate.' },
+      { q: 'We stayed inside ______ it snowed all night.', opts: ['so', 'because', 'too'], ans: 'because', exp: 'Because показує причину.' },
+      { q: 'The gifts were very expensive, ______ I only bought two.', opts: ['because', 'so', 'enough'], ans: 'so', exp: 'So показує результат.' },
+      { q: 'This jacket is not warm ______ for January.', opts: ['too', 'enough', 'much'], ans: 'enough', exp: 'Enough ставиться після прикметника.' },
+      { q: 'Did you ______ a good time with your family?', opts: ['had', 'have', 'having'], ans: 'have', exp: 'Після did вживаємо початкову форму дієслова.' },
+      { q: 'There was ______ much food on the table!', opts: ['too', 'enough', 'so'], ans: 'too', exp: 'Too much = занадто багато (з незлічуваними).' },
+      { q: 'She ______ all the gifts in gold paper.', opts: ['wrapped', 'wrap', 'wrapt'], ans: 'wrapped', exp: 'Past Simple від wrap — wrapped (подвоюємо p).' },
+      { q: 'My friend ______ me a funny Christmas mug.', opts: ['give', 'gave', 'gived'], ans: 'gave', exp: 'Past Simple від give — gave.' },
+    ];
+
+    function renderDramaCases() {
+      document.getElementById('drama-grid').innerHTML = dramaCases.map((c, idx) => `
+        <div class="rounded-2xl bg-cardbg border border-slate-700/80 p-5 shadow-lg">
+          <div class="text-xs font-bold uppercase tracking-wider text-accentGold mb-2">Case #${idx + 1}</div>
+          <p class="text-lg font-bold text-white mb-4">${c.q}</p>
+          <div class="flex flex-wrap gap-2">
+            ${c.opts.map(opt => `
+              <button onclick="checkDrama(${idx}, '${opt}', this)"
+                class="rounded-xl bg-slatebg hover:bg-slate-800 border border-slate-600 px-4 py-2 text-base font-bold text-slate-100 transition">${opt}</button>
+            `).join('')}
+          </div>
+          <p id="drama-exp-${idx}" class="hidden mt-3 text-sm font-medium rounded-xl p-3"></p>
+        </div>
+      `).join('');
+    }
+
+    function checkDrama(idx, chosen, btn) {
+      const c = dramaCases[idx];
+      const expEl = document.getElementById(`drama-exp-${idx}`);
+      expEl.classList.remove('hidden');
+      if (chosen === c.ans) {
+        btn.classList.add('bg-accentPine/20', 'border-accentPine', 'text-accentPine');
+        expEl.className = 'mt-3 text-sm font-semibold rounded-xl p-3 bg-accentPine/15 text-accentPine border border-accentPine/40';
+        expEl.textContent = `✅ Правильно! ${c.exp}`;
+        addXP(10);
+      } else {
+        btn.classList.add('bg-accentRed/20', 'border-accentRed', 'text-accentRed');
+        expEl.className = 'mt-3 text-sm font-semibold rounded-xl p-3 bg-accentRed/15 text-accentRed border border-accentRed/40';
+        expEl.textContent = `❌ Майже! Правильно: "${c.ans}". ${c.exp}`;
+      }
+    }
+
+    // ---------- STAGE 4: ROLEPLAY SIMULATOR ----------
+    const scenarios = [
+      {
+        title: 'Returning a Christmas Gift', avatar: '🎁', subtitle: 'Exchange a sweater that is too small',
+        starters: ['Hi! I got this sweater for Christmas, but...', 'It is not big enough for me.', 'Could I exchange it for a size L?', 'I don’t have the receipt, sorry!', 'Thank you so much for your help!'],
+        lines: [
+          { who: 'Shop Assistant', text: 'Hello! Welcome back after Christmas! How can I help you today?' },
+          { who: 'You', text: '🗣️ Your turn! Explain politely that you got this sweater as a gift, and it is too small.' },
+          { who: 'Shop Assistant', text: 'No problem! We still have a few larger sizes left. Do you prefer green or red?' },
+          { who: 'You', text: '🗣️ Your turn! Choose a color and ask if you can also look at the post-Christmas sale.' },
+          { who: 'Shop Assistant', text: 'Of course! Everything on that rack is 40% off today. Enjoy shopping!' },
+        ]
+      },
+      {
+        title: 'Catching Up With a Friend', avatar: '☕', subtitle: 'Tell how your Christmas went',
+        starters: ['Hey! Merry Christmas! How did it go?', 'I spent it with my family.', 'We ate way too much food!', 'The best gift I got was...', 'We definitely need to meet for coffee!'],
+        lines: [
+          { who: 'Best Friend', text: 'Hey!! Long time no see! How was your Christmas? Did you do anything fun?' },
+          { who: 'You', text: '🗣️ Your turn! Tell your friend where you were, who you saw, and what you ate.' },
+          { who: 'Best Friend', text: 'Sounds amazing! I slept in until noon and ate leftovers all week. What was your favorite gift?' },
+          { who: 'You', text: '🗣️ Your turn! Describe your favorite gift and ask your friend about New Year’s plans.' },
+          { who: 'Best Friend', text: 'I’m just going to chill on the sofa and watch movies. Let’s grab coffee in January!' },
+        ]
+      },
+      {
+        title: 'After-Christmas Sale Hunt', avatar: '🛍️', subtitle: 'Find a bargain in the mall',
+        starters: ['Excuse me, is this on sale?', 'How much is it with the discount?', 'Do you have this in another color?', 'That is a great deal! I’ll take it.', 'Never mind, it’s still too expensive.'],
+        lines: [
+          { who: 'Salesperson', text: 'Hi there! Looking for anything special in our winter sale?' },
+          { who: 'You', text: '🗣️ Your turn! Ask about a cozy candle or scarf and check if it has a discount.' },
+          { who: 'Salesperson', text: 'Yes! This scarf is 50% off, so it is only $15. We also have warm gloves matching it.' },
+          { who: 'You', text: '🗣️ Your turn! Decide whether to buy both or just the scarf, and pay.' },
+          { who: 'Salesperson', text: 'Great choice! Happy New Year and enjoy the rest of your holidays!' },
+        ]
+      }
+    ];
+
+    let activeScenarioIdx = 0;
+    let rpStep = 0;
+
+    function renderScenarioTabs() {
+      document.getElementById('scenario-tabs').innerHTML = scenarios.map((s, idx) => `
+        <button onclick="selectScenario(${idx})"
+          class="text-left rounded-2xl p-4 border transition flex items-center gap-3
+          ${idx === activeScenarioIdx
+            ? 'bg-accentGold/15 border-accentGold text-white shadow-lg shadow-accentGold/10'
+            : 'bg-cardbg border-slate-700 text-slate-300 hover:bg-cardhover'}">
+          <span class="text-3xl">${s.avatar}</span>
+          <div><div class="font-extrabold text-base">${s.title}</div><div class="text-xs text-slate-400">${s.subtitle}</div></div>
+        </button>
+      `).join('');
+    }
+
+    function selectScenario(idx) {
+      activeScenarioIdx = idx;
+      rpStep = 0;
+      renderScenarioTabs();
+      const s = scenarios[idx];
+      document.getElementById('rp-avatar').textContent = s.avatar;
+      document.getElementById('rp-title').textContent = s.title;
+      document.getElementById('rp-chat-area').innerHTML = '';
+      document.getElementById('rp-starters-list').innerHTML = s.starters.map(st => `
+        <li class="flex items-start justify-between gap-2 rounded-xl bg-slatebg/70 p-2.5 border border-slate-800">
+          <span>“${st}”</span>
+          <button onclick="speakText('${st.replace(/'/g, "\\'")}', 0.92, this)" class="shrink-0 text-accentIce hover:text-white px-1.5">🔊</button>
+        </li>
+      `).join('');
+      document.getElementById('rp-next-btn').textContent = '💬 Показати наступну репліку';
+      nextRoleplayStep();
+    }
+
+    function nextRoleplayStep() {
+      const s = scenarios[activeScenarioIdx];
+      if (rpStep >= s.lines.length) {
+        addXP(25, 'Roleplay finished! Great job!');
+        document.getElementById('rp-next-btn').textContent = '✅ Сценарій завершено';
+        return;
+      }
+      const line = s.lines[rpStep];
+      const isYou = line.who === 'You';
+      const area = document.getElementById('rp-chat-area');
+      const bubble = document.createElement('div');
+      bubble.className = `flex ${isYou ? 'justify-end' : 'justify-start'}`;
+      bubble.innerHTML = `
+        <div class="max-w-[85%] rounded-2xl px-5 py-3.5 shadow-md ${isYou
+          ? 'bg-accentGold/20 border border-accentGold/50 text-white'
+          : 'bg-slate-800 border border-slate-700 text-slate-100'}">
+          <div class="flex items-center justify-between gap-4 mb-1">
+            <span class="text-xs font-extrabold uppercase tracking-wider ${isYou ? 'text-accentGold' : 'text-accentPine'}">${line.who}</span>
+            ${!isYou ? `<button onclick="speakText('${line.text.replace(/'/g, "\\'")}', 0.9, this)" class="text-accentIce hover:text-white text-sm">🔊</button>` : ''}
+          </div>
+          <p class="text-base sm:text-lg leading-snug">${line.text}</p>
+        </div>
+      `;
+      area.appendChild(bubble);
+      area.scrollTop = area.scrollHeight;
+      rpStep++;
+    }
+
+    // ---------- STAGE 5: WORD MODAL & QUIZ ----------
+    function openWordModal(word, trans, def) {
+      document.getElementById('wm-word').textContent = word;
+      document.getElementById('wm-trans').textContent = trans;
+      document.getElementById('wm-def').textContent = def;
+      document.getElementById('wm-speak-btn').onclick = function () { speakText(word, 0.92, this); };
+      const modal = document.getElementById('word-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWordModal() {
+      const modal = document.getElementById('word-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    const detectiveQuestions = [
+      { q: 'What was the budget rule for Secret Santa?', opts: ['Around $25', 'Around $100', 'Free gifts'], ans: 'Around $25' },
+      { q: 'What did Dad find inside his red box?', opts: ['Headphones', 'A pink yoga mat', 'Winter socks'], ans: 'A pink yoga mat' },
+      { q: 'What did the sister open?', opts: ['A candle', 'Fishing hooks & socks', 'Chocolate'], ans: 'Fishing hooks & socks' },
+      { q: 'Why did the brother mix up the gifts?', opts: ['No glasses at 2 AM', 'He was hungry', 'The dog helped'], ans: 'No glasses at 2 AM' },
+      { q: 'How did the family react in the end?', opts: ['They got angry', 'They laughed & swapped', 'They went home'], ans: 'They laughed & swapped' },
+    ];
+
+    function renderDetectiveQuiz() {
+      document.getElementById('detective-quiz').innerHTML = detectiveQuestions.map((dq, i) => `
+        <div class="rounded-2xl bg-slatebg/70 border border-slate-700/80 p-4">
+          <p class="font-bold text-white text-base mb-3">${i + 1}. ${dq.q}</p>
+          <div class="flex flex-wrap gap-2">
+            ${dq.opts.map(opt => `
+              <button onclick="checkDetective(${i}, '${opt.replace(/'/g, "\\'")}', this)"
+                class="rounded-xl bg-cardbg hover:bg-slate-700 border border-slate-600 px-3.5 py-1.5 text-sm font-semibold text-slate-100 transition">${opt}</button>
+            `).join('')}
+          </div>
+          <p id="det-fb-${i}" class="hidden mt-2 text-xs font-bold"></p>
+        </div>
+      `).join('');
+    }
+
+    function checkDetective(i, chosen, btn) {
+      const fb = document.getElementById(`det-fb-${i}`);
+      fb.classList.remove('hidden');
+      if (chosen === detectiveQuestions[i].ans) {
+        btn.classList.add('bg-accentPine/20', 'border-accentPine', 'text-accentPine');
+        fb.className = 'mt-2 text-xs font-bold text-accentPine';
+        fb.textContent = '✅ Correct! +15 XP';
+        addXP(15);
+      } else {
+        btn.classList.add('bg-accentRed/20', 'border-accentRed', 'text-accentRed');
+        fb.className = 'mt-2 text-xs font-bold text-accentRed';
+        fb.textContent = 'Check the story text again!';
+      }
+    }
+
+    // ---------- STAGE 6: HOT TAKES ----------
+    const hotTakes = [
+      { type: 'Would You Rather?', q: 'Real Christmas tree that smells amazing OR artificial tree with zero mess?' },
+      { type: 'Hot Take', q: 'Unpopular opinion: Christmas leftovers taste BETTER the next day!' },
+      { type: 'Would You Rather?', q: 'Spend Christmas in a snowy cabin OR on a sunny tropical beach?' },
+      { type: 'Hot Take', q: 'Getting money or a gift card is better than getting a surprise gift.' },
+      { type: 'Would You Rather?', q: 'Watch Christmas movies all day OR go ice-skating outside?' },
+      { type: 'Hot Take', q: 'Holiday decorations should stay up until the end of January!' },
+      { type: 'Would You Rather?', q: 'Cook the whole Christmas dinner OR wash all the dishes after?' },
+      { type: 'Hot Take', q: 'Secret Santa is more fun than buying gifts for everyone.' },
+      { type: 'Would You Rather?', q: 'Only sweet holiday desserts OR only salty Christmas dishes?' },
+      { type: 'Final Reflection', q: 'What is ONE happy memory from this Christmas you want to remember next year?' },
+    ];
+    let htIdx = 0;
+
+    function renderHotTake() {
+      const item = hotTakes[htIdx];
+      document.getElementById('ht-counter').textContent = `Card ${htIdx + 1} / ${hotTakes.length}`;
+      document.getElementById('ht-type').textContent = item.type;
+      document.getElementById('ht-question').textContent = item.q;
+    }
+
+    function nextHotTake() { htIdx = (htIdx + 1) % hotTakes.length; renderHotTake(); }
+    function prevHotTake() { htIdx = (htIdx - 1 + hotTakes.length) % hotTakes.length; renderHotTake(); }
+
+    function renderBonusChips() {
+      const words = ['cozy vibes', 'I got stuffed', 'leftovers', 'sleep in', 'worth it', 'chill on the sofa'];
+      document.getElementById('bonus-words-chips').innerHTML = words.map(w => `
+        <button onclick="this.classList.toggle('bg-accentPine'); this.classList.toggle('text-slate-950')"
+          class="rounded-full bg-slatebg border border-accentPine/40 px-3 py-1 text-xs font-bold text-accentPine transition">${w}</button>
+      `).join('');
+    }
+
+    // ---------- TIMERS ----------
+    const timers = { rp: null, ht: null };
+    function startTimer(key, seconds) {
+      stopTimer(key);
+      let left = seconds;
+      const el = document.getElementById(`${key}-timer-display`);
+      const render = () => {
+        el.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+      };
+      render();
+      timers[key] = setInterval(() => {
+        left--;
+        if (left <= 0) { stopTimer(key); el.textContent = '00:00'; showToast('Time is up! Amazing speaking! 🎙️', '⏰'); }
+        else render();
+      }, 1000);
+    }
+    function stopTimer(key) { if (timers[key]) { clearInterval(timers[key]); timers[key] = null; } }
+
+    // ---------- CONFETTI ----------
+    function finishLesson() {
+      addXP(100, 'Holiday Lesson Complete! Amazing job! 🎄 +100 XP');
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#fbbf24', '#fb7185', '#34d399', '#38bdf8', '#ffffff'];
+      const pieces = Array.from({ length: 150 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: Math.random() * 4 + 2.5,
+        angle: Math.random() * 360,
+        spin: Math.random() * 8 - 4
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speed; p.angle += p.spin;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        });
+        if (++frames < 260) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // ---------- INIT ----------
+    function startSnowfall() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const flakes = Array.from({ length: 55 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.8 + 1,
+        speed: Math.random() * 0.9 + 0.35,
+        drift: Math.random() * 0.6 - 0.3
+      }));
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        flakes.forEach(f => {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          f.y += f.speed;
+          f.x += f.drift;
+          if (f.y > canvas.height) {
+            f.y = -5;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width) f.x = 0;
+          if (f.x < 0) f.x = canvas.width;
+        });
+        requestAnimationFrame(drawSnow);
+      }
+      drawSnow();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderNav();
+      buildWheelSVG();
+      renderVocabCards();
+      initMatchGame();
+      renderBuilder();
+      renderDramaCases();
+      selectScenario(0);
+      renderDetectiveQuiz();
+      renderHotTake();
+      renderBonusChips();
+      startSnowfall();
+    });
+  </script>
+</body>
+</html>
